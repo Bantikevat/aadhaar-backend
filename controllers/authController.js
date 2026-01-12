@@ -6,9 +6,14 @@ const User = require("../models/User");
 const registerUser = async (req, res) => {
   const { username, email, password, userType } = req.body;
   try {
-    const existing = await User.findOne({ email });
-    if (existing) {
+    const existingEmail = await User.findOne({ email });
+    if (existingEmail) {
       return res.json({ status: "FAILURE", message: "User already exists" });
+    }
+
+    const existingUsername = await User.findOne({ username });
+    if (existingUsername) {
+      return res.json({ status: "FAILURE", message: "Username already exists" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
